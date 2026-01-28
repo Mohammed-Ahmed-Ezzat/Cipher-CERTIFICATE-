@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+    <title>CIPHER | Certificate System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="icon" href="./img/1.jpeg" type="image/jpeg">
+    
+    <!-- CSS Styles - Prepared by: Mohamed Ahmed Ezzat -->
+    <style>
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", "Courier New", monospace, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #30c8b9;
+            --primary-dark: #259b8e;
+            --primary-light: #7adfd4;
+            --dark-bg: #000000;
+            --darker-bg: #0a0a0a;
+            --light-gray: #e0e0e0;
+            --glass-border: rgba(48, 200, 185, 0.2);
+            --shadow: 0 0 30px rgba(48, 200, 185, 0.3);
+            --transition: all 0.3s ease;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        html {
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        body {
+            background: var(--dark-bg);
+            color: var(--light-gray);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            direction: ltr;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px;
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .main-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 0 10px;
+            margin-bottom: 10px;
+            animation: fadeInDown 0.8s ease-out;
+            flex-shrink: 0;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .logo-container {
+            width: 140px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            position: relative;
+            animation: floatLogo 6s ease-in-out infinite;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(1deg); }
+            75% { transform: translateY(5px) rotate(-1deg); }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .site-title {
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(48, 200, 185, 0.8);
+            margin-bottom: 5px;
+            text-align: center;
+            line-height: 1.2;
+            word-wrap: break-word;
+            padding: 0 10px;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 10px 0;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .login-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 10px;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            flex: 1;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .cyber-card {
+            background: rgba(10, 10, 10, 0.97);
+            border-radius: 16px;
+            padding: 30px 25px;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            z-index: 2;
+            animation: slideUp 0.6s ease-out;
+            margin: 0 auto;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .cyber-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            box-shadow: 0 0 15px var(--primary-color);
+            z-index: 3;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .card-title {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(48, 200, 185, 0.9);
+            line-height: 1.3;
+            word-wrap: break-word;
+            padding: 0 5px;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .typing-effect {
+            overflow: hidden;
+            border-right: 3px solid var(--primary-color);
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3s steps(30, end), blink-caret 0.75s step-end infinite, hide-cursor 0.1s 3s forwards;
+            width: fit-content;
+            max-width: 100%;
+            display: inline-block;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--primary-color); }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @keyframes hide-cursor {
+            to { border-color: transparent; }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .card-description {
+            text-align: center;
+            margin-bottom: 25px;
+            opacity: 0.9;
+            line-height: 1.5;
+            font-size: 16px;
+            padding: 0;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            word-break: keep-all;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .input-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--primary-light);
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 16px;
+            text-shadow: 0 0 8px rgba(48, 200, 185, 0.7);
+            text-align: left;
+            word-break: break-word;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .cyber-input {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.9);
+            color: var(--primary-color);
+            font-size: 16px;
+            transition: var(--transition);
+            font-family: "Courier New", monospace;
+            box-shadow: inset 0 0 15px rgba(48, 200, 185, 0.15);
+            -webkit-appearance: none;
+            appearance: none;
+            min-height: 52px;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .cyber-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(48, 200, 185, 0.5), inset 0 0 20px rgba(48, 200, 185, 0.2);
+            background: rgba(0, 30, 27, 0.9);
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .cyber-btn {
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary-color));
+            color: #000;
+            border: none;
+            padding: 18px 25px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: "Courier New", monospace;
+            box-shadow: 0 8px 20px rgba(48, 200, 185, 0.4);
+            position: relative;
+            overflow: hidden;
+            margin-top: 15px;
+            z-index: 2;
+            min-height: 55px;
+            touch-action: manipulation;
+            user-select: none;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .cyber-btn:active {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(48, 200, 185, 0.6);
+            background: linear-gradient(45deg, var(--primary-color), var(--primary-dark));
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .cyber-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .cyber-btn:active::after {
+            left: 100%;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .login-note {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--glass-border);
+            font-size: 14px;
+            opacity: 0.9;
+            color: var(--primary-light);
+            text-shadow: 0 0 8px rgba(48, 200, 185, 0.5);
+            line-height: 1.5;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .prepared-by {
+            font-weight: 800;
+            margin-top: 5px;
+            color: var(--primary-color);
+            font-size: 16px;
+            text-shadow: 0 0 12px rgba(48, 200, 185, 0.7);
+            display: block;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .control-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 10px;
+            position: relative;
+            justify-content: flex-start;
+            z-index: 2;
+            width: 100%;
+            flex: 1;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .welcome-header {
+            text-align: center;
+            margin-bottom: 25px;
+            animation: fadeIn 0.8s ease-out;
+            width: 100%;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .welcome-title {
+            font-size: 26px;
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(48, 200, 185, 0.9);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            line-height: 1.3;
+            word-wrap: break-word;
+            padding: 0 10px;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .welcome-message {
+            font-size: 16px;
+            color: var(--primary-light);
+            opacity: 0.9;
+            line-height: 1.4;
+            max-width: 500px;
+            margin: 0 auto;
+            word-break: break-word;
+            padding: 0 10px;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .certificate-container {
+            background: rgba(10, 10, 10, 0.97);
+            border-radius: 16px;
+            padding: 25px 20px;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: visible;
+            text-align: center;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            z-index: 2;
+            animation: scaleIn 0.6s ease-out;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .certificate-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+            box-shadow: 0 0 15px var(--primary-color);
+            z-index: 3;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .certificate-icon {
+            font-size: 50px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(48, 200, 185, 0.9);
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .certificate-title {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(48, 200, 185, 0.9);
+            line-height: 1.3;
+            word-wrap: break-word;
+            padding: 0 10px;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .user-welcome {
+            font-size: 26px;
+            color: var(--primary-light);
+            margin-bottom: 20px;
+            font-weight: 900;
+            text-shadow: 0 0 20px rgba(48, 200, 185, 1);
+            letter-spacing: 1px;
+            line-height: 1.2;
+            padding: 0 10px;
+            word-break: break-word;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .certificate-info {
+            background: rgba(48, 200, 185, 0.12);
+            border-radius: 12px;
+            padding: 20px 15px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: inset 0 0 20px rgba(48, 200, 185, 0.2);
+            text-align: center;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .info-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .info-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .info-label {
+            color: var(--primary-light);
+            font-weight: 800;
+            font-size: 16px;
+            text-shadow: 0 0 8px rgba(48, 200, 185, 0.7);
+            margin-bottom: 8px;
+            text-align: center;
+            width: 100%;
+            word-break: break-word;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .info-value {
+            color: var(--light-gray);
+            font-weight: 700;
+            font-size: 18px;
+            word-break: break-word;
+            max-width: 100%;
+            text-align: center;
+            padding: 0 10px;
+            line-height: 1.4;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .cipher-team {
+            color: var(--primary-color);
+            font-weight: 900;
+            text-shadow: 0 0 20px rgba(48, 200, 185, 0.9);
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .certificate-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .control-btn {
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid var(--glass-border);
+            color: var(--primary-color);
+            padding: 18px 20px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            z-index: 2;
+            min-height: 55px;
+            touch-action: manipulation;
+            user-select: none;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .control-btn:active {
+            transform: translateY(-2px);
+            border-color: var(--primary-color);
+            box-shadow: 0 12px 25px rgba(48, 200, 185, 0.5);
+            background: rgba(0, 30, 27, 0.6);
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .control-btn.certificate {
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary-color));
+            color: #000;
+            border: none;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 15px;
+            padding: 18px 15px;
+            flex-wrap: nowrap;
+            gap: 10px;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .control-btn.certificate span {
+            display: inline-block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+            flex: 1;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .control-btn.logout {
+            border-left: 5px solid #ff3333;
+            color: #ff6666;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .control-btn.logout:active {
+            border-color: #ff3333;
+            box-shadow: 0 12px 25px rgba(255, 51, 51, 0.5);
+            background: rgba(50, 0, 0, 0.6);
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .cyber-footer {
+            text-align: center;
+            padding: 20px 10px 15px;
+            margin-top: 20px;
+            border-top: 1px solid var(--glass-border);
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            flex-shrink: 0;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .facebook-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(10, 10, 10, 0.95);
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--primary-light);
+            font-weight: 800;
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+            font-size: 14px;
+            backdrop-filter: blur(8px);
+            line-height: 1.4;
+            flex-wrap: nowrap;
+            justify-content: center;
+            text-align: center;
+            max-width: 100%;
+            touch-action: manipulation;
+            user-select: none;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .facebook-link:active {
+            background: rgba(48, 200, 185, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(48, 200, 185, 0.5);
+            color: var(--primary-color);
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .copyright {
+            margin-top: 15px;
+            opacity: 0.8;
+            font-size: 12px;
+            text-shadow: 0 0 8px rgba(48, 200, 185, 0.5);
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .message {
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            display: none;
+            text-align: center;
+            font-weight: 800;
+            font-size: 14px;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.4s ease-out;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            word-break: break-word;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .error-message {
+            background: rgba(255, 50, 50, 0.25);
+            border-left: 4px solid #ff3333;
+            color: #ff6666;
+            text-shadow: 0 0 12px rgba(255, 51, 51, 0.7);
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .success-message {
+            background: rgba(48, 200, 185, 0.25);
+            border-left: 4px solid var(--primary-color);
+            color: var(--primary-light);
+            text-shadow: 0 0 12px rgba(48, 200, 185, 0.7);
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--primary-color), 0 0 15px var(--primary-color);
+            animation: floatParticle 15s infinite linear;
+            opacity: 0;
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(110vh) translateX(calc(100vw * var(--random-x)));
+                opacity: 0;
+            }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% {
+                transform: translateY(-100px) translateX(calc(100vw * var(--random-x)));
+                opacity: 0;
+            }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat - Media Queries */
+        @media (max-width: 768px) {
+            .logo-container {
+                width: 110px;
+                height: 110px;
+            }
+            
+            .site-title {
+                font-size: 28px;
+                letter-spacing: 2px;
+            }
+            
+            .cyber-card,
+            .certificate-container {
+                padding: 22px 18px;
+                max-width: 95%;
+            }
+            
+            .card-title,
+            .welcome-title,
+            .certificate-title {
+                font-size: 22px;
+            }
+            
+            .typing-effect {
+                white-space: normal;
+                border-right: 2px solid var(--primary-color);
+                animation: typing 2.5s steps(25, end), blink-caret 0.75s step-end infinite, hide-cursor 0.1s 2.5s forwards;
+            }
+            
+            .card-description,
+            .welcome-message {
+                font-size: 15px;
+                line-height: 1.4;
+            }
+            
+            .certificate-icon {
+                font-size: 45px;
+                margin-bottom: 12px;
+            }
+            
+            .certificate-title {
+                font-size: 22px;
+            }
+            
+            .user-welcome {
+                font-size: 22px;
+                line-height: 1.3;
+                white-space: normal;
+                overflow: visible;
+                text-overflow: clip;
+            }
+            
+            .info-label {
+                font-size: 15px;
+            }
+            
+            .info-value {
+                font-size: 16px;
+            }
+            
+            .cyber-input {
+                padding: 15px 18px;
+                font-size: 16px;
+                min-height: 50px;
+            }
+            
+            .cyber-input::placeholder {
+                font-size: 14px;
+            }
+            
+            .cyber-btn,
+            .control-btn {
+                padding: 16px;
+                font-size: 15px;
+                min-height: 52px;
+            }
+            
+            .control-btn.certificate {
+                font-size: 14px;
+                padding: 16px 12px;
+                gap: 8px;
+            }
+            
+            .control-btn.certificate span {
+                font-size: 14px;
+                line-height: 1.3;
+            }
+            
+            .cyber-footer {
+                padding: 18px 10px 12px;
+            }
+            
+            .facebook-link {
+                padding: 14px 18px;
+                font-size: 13px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px 8px;
+            }
+            
+            .logo-container {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .site-title {
+                font-size: 24px;
+                letter-spacing: 1px;
+            }
+            
+            .cyber-card,
+            .certificate-container {
+                padding: 20px 15px;
+                border-radius: 14px;
+            }
+            
+            .card-title,
+            .welcome-title,
+            .certificate-title {
+                font-size: 20px;
+            }
+            
+            .typing-effect {
+                font-size: 18px;
+                white-space: nowrap;
+                overflow: hidden;
+            }
+            
+            .card-description,
+            .welcome-message {
+                font-size: 14px;
+            }
+            
+            .user-welcome {
+                font-size: 20px;
+            }
+            
+            .info-label {
+                font-size: 14px;
+            }
+            
+            .info-value {
+                font-size: 15px;
+            }
+            
+            .cyber-input {
+                padding: 14px 16px;
+                font-size: 15px;
+                min-height: 48px;
+            }
+            
+            .cyber-input::placeholder {
+                font-size: 13px;
+            }
+            
+            .cyber-btn,
+            .control-btn {
+                padding: 14px 16px;
+                font-size: 14px;
+                min-height: 48px;
+            }
+            
+            .control-btn.certificate {
+                font-size: 13px;
+                padding: 14px 10px;
+            }
+            
+            .control-btn.certificate span {
+                font-size: 13px;
+                white-space: normal;
+            }
+            
+            .facebook-link {
+                padding: 12px 15px;
+                font-size: 12px;
+            }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @media (max-width: 360px) {
+            .container {
+                padding: 8px 6px;
+            }
+            
+            .logo-container {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .site-title {
+                font-size: 22px;
+            }
+            
+            .cyber-card,
+            .certificate-container {
+                padding: 18px 12px;
+                border-radius: 12px;
+            }
+            
+            .card-title,
+            .welcome-title,
+            .certificate-title {
+                font-size: 18px;
+            }
+            
+            .card-description,
+            .welcome-message {
+                font-size: 13px;
+            }
+            
+            .user-welcome {
+                font-size: 18px;
+            }
+            
+            .cyber-input {
+                padding: 12px 14px;
+                font-size: 14px;
+                min-height: 46px;
+            }
+            
+            .cyber-btn,
+            .control-btn {
+                padding: 12px 14px;
+                font-size: 13px;
+                min-height: 46px;
+            }
+            
+            .control-btn.certificate {
+                font-size: 12px;
+                padding: 12px 8px;
+            }
+            
+            .control-btn.certificate span {
+                font-size: 12px;
+            }
+            
+            .facebook-link {
+                padding: 10px 12px;
+                font-size: 11px;
+            }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .main-header {
+                padding: 8px 0;
+                flex-direction: row;
+                justify-content: center;
+                gap: 15px;
+                margin-bottom: 5px;
+            }
+            
+            .logo-container {
+                width: 70px;
+                height: 70px;
+                margin-bottom: 0;
+            }
+            
+            .site-title {
+                font-size: 22px;
+                margin-bottom: 0;
+            }
+            
+            .main-content {
+                padding: 5px 0;
+            }
+            
+            .login-section,
+            .control-section {
+                padding: 10px;
+                justify-content: flex-start;
+            }
+            
+            .cyber-card,
+            .certificate-container {
+                padding: 18px 15px;
+                max-width: 90%;
+                margin-top: 5px;
+            }
+            
+            .card-title,
+            .welcome-title,
+            .certificate-title {
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+            
+            .card-description,
+            .welcome-message {
+                font-size: 14px;
+                margin-bottom: 15px;
+            }
+            
+            .certificate-icon {
+                font-size: 35px;
+                margin-bottom: 10px;
+            }
+            
+            .user-welcome {
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+            
+            .certificate-info {
+                padding: 12px;
+                margin: 12px 0;
+            }
+            
+            .cyber-btn,
+            .control-btn {
+                padding: 12px;
+                min-height: 44px;
+                font-size: 13px;
+            }
+            
+            .cyber-footer {
+                margin-top: 10px;
+                padding: 12px 8px 8px;
+            }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @supports (-webkit-touch-callout: none) {
+            body {
+                min-height: -webkit-fill-available;
+            }
+            
+            .container {
+                min-height: -webkit-fill-available;
+            }
+            
+            input, textarea, select {
+                font-size: 16px !important;
+            }
+            
+            .cyber-input {
+                font-size: 16px !important;
+            }
+        }
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        @media (hover: none) and (pointer: coarse) {
+            .cyber-btn:hover,
+            .control-btn:hover,
+            .facebook-link:hover {
+                transform: none;
+            }
+            
+            .cyber-btn:active,
+            .control-btn:active,
+            .facebook-link:active {
+                transform: translateY(-2px);
+            }
+        }
+        @media (min-width: 769px) {
+  ::-webkit-scrollbar {
+    width: 12px;
+    display: block;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--darker-bg);
+    display: block;
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #30c8b9;
+    border-radius: 6px;
+    display: block;
+    border: 2px solid var(--darker-bg);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #259b8e;
+    display: block;
+    box-shadow: 0 0 10px rgba(48, 200, 185, 0.7);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #30c8b9 var(--darker-bg);
+  }
+}
+
+        /* End of CSS - Prepared by: Mohamed Ahmed Ezzat */
+    </style>
+</head>
+<body>
+    <!-- Prepared by: Mohamed Ahmed Ezzat -->
+    <div class="bg-particles" id="bgParticles"></div>
+    <div class="container">
+        <!-- Prepared by: Mohamed Ahmed Ezzat -->
+        <header class="main-header">
+            <div class="logo-container">
+                <img src="./img/logo.jpeg" alt="CIPHER Logo" class="logo-img" id="logoImage" />
+            </div>
+            <h1 class="site-title">CIPHER</h1>
+        </header>
+        
+        <!-- Prepared by: Mohamed Ahmed Ezzat -->
+        <main class="main-content">
+            <!-- Prepared by: Mohamed Ahmed Ezzat -->
+            <section class="login-section" id="loginSection">
+                <div class="cyber-card">
+                    <h2 class="card-title">
+                        <span class="typing-effect">CERTIFICATE PORTAL</span>
+                    </h2>
+                    <p class="card-description">
+                        Enter your registered email to access your certificate
+                    </p>
+                    <div class="input-group">
+                        <label class="input-label" for="emailInput">EMAIL ADDRESS</label>
+                        <input
+                            type="email"
+                            id="emailInput"
+                            class="cyber-input"
+                            placeholder="example@gmail.com"
+                            autocomplete="email"
+                            inputmode="email"
+                        />
+                    </div>
+                    <button class="cyber-btn" id="loginBtn">
+                        <i class="fas fa-unlock"></i> ACCESS CERTIFICATE
+                    </button>
+                    <div class="login-note">
+                        <span>Prepared by:</span>
+                        <span class="prepared-by">Mohamed Ahmed Ezzat</span>
+                    </div>
+                </div>
+                <div class="message error-message" id="errorMessage"></div>
+            </section>
+            
+            <!-- Prepared by: Mohamed Ahmed Ezzat -->
+            <section class="control-section" id="controlSection">
+                <div class="welcome-header">
+                    <h2 class="welcome-title">CERTIFICATE READY</h2>
+                    <p class="welcome-message">
+                        Your certificate is available for download
+                    </p>
+                </div>
+                <div class="certificate-container">
+                    <div class="certificate-icon"><i class="fas fa-certificate"></i></div>
+                    <h3 class="certificate-title">DIGITAL CERTIFICATE</h3>
+                    <div class="user-welcome" id="userWelcome">WELCOME</div>
+                    
+                    <div class="certificate-info">
+                        <div class="info-item">
+                            <div class="info-label">From:</div>
+                            <div class="info-value cipher-team" id="cipherTeam">
+                                Cipher Team
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Issued To:</div>
+                            <div class="info-value" id="issuedTo">-</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Email:</div>
+                            <div class="info-value" id="userEmail">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="certificate-buttons">
+                        <button class="control-btn certificate" id="certificateBtn">
+                            <i class="fas fa-download"></i>
+                            <span>DOWNLOAD CERTIFICATE</span>
+                        </button>
+                        <button class="control-btn logout" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>LOG OUT</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="message success-message" id="successMessage"></div>
+            </section>
+        </main>
+        
+        <!-- Prepared by: Mohamed Ahmed Ezzat -->
+        <footer class="cyber-footer">
+            <a href="https://www.facebook.com/share/1WwbCqHDPu/" target="_blank" rel="noopener noreferrer" class="facebook-link">
+                <i class="fab fa-facebook"></i>
+                <span>Follow CIPHER on Facebook</span>
+            </a>
+            <p class="copyright">CIPHER Team 2026</p>
+        </footer>
+    </div>
+    
+    <!-- JavaScript Code - Prepared by: Mohamed Ahmed Ezzat -->
+    <script>
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        const participants = {
+            "ba01102206962@gmail.com": {
+                name: "Bassem Mohamed Allam",
+                certificateLink: "https://drive.google.com/uc?export=download&id=1f-di4ohBmP8Z32s5KuGxh9CzUfa0ftjK",
+            },
+            "mahmoud.abd.elzaher2006@gmail.com": {
+                name: "Mahmoud ahmed Mohamed",
+                certificateLink: "https://drive.google.com/uc?export=download&id=1L1T_XxIRT4zl3v-jfODmlC54pRNgPe9p",
+            },
+            "amna.hani2005@gmail.com": {
+                name: "Amna Hany Emam",
+                certificateLink: "https://drive.google.com/uc?export=download&id=1GZnBwE3i8t0OsiV8mJiJrvSBEqJrDfbn",
+            },
+            "mariam.8.1.2005@gmail.com": {
+                name: "Mariam Mohamed shaban",
+                certificateLink: "https://drive.google.com/uc?export=download&id=1bApNKJm3z1cQCuUZmBbXzLWGdG0Hb7is",
+            },
+            "rawanmohamed7136002@gmail.com": {
+                name: "Rawan Mohamed Mohamed",
+                certificateLink: "https://drive.google.com/uc?export=download&id=1r8xanOCUoGp7nN9iG9KoC6Gt6ogo00u3",
+            },
+            "nancyibrahim859@gmail.com": {
+                name: "Nancy Ibrahim shehata",
+                certificateLink: "https://drive.google.com/uc?export=download&id=1qWDEq4q0b4qfTWtjzdqwPgNfMX3y_716",
+            },
+            "marlinashaiea@gmail.com": {
+                name: "Marlin Ashaiea Andraws",
+                certificateLink: "https://drive.google.com/uc?export=download&id=1idS0K70PXodEPH399p5yhj_7tAKu08Vf",
+            },
+            "ha4663443@gmail.com": {
+                name: "Habiba Ahmed Hussien",
+                certificateLink: "https://drive.google.com/uc?export=download&id=1ssV5QtglClDB-jVBVuoMHKYDFUttNOlZ",
+            },
+            "Mrmrhdym63485@gmail.com": {
+                name: "Mariam Ahdy Amin",
+                certificateLink: "https://drive.google.com/uc?export=download&id=11PeYcOiAP4gBem8ro23qFAd2L5MEAAoa",
+            },
+            "nadaantergoda@gmail.com": {
+                name: "Nada Anter",
+                certificateLink: "https://drive.google.com/uc?export=download&id=1A8qE8CximwsaKz7uZAyjCkAkYdJUYk3X",
+            },
+            "marinashehata@gamil.com": {
+                name: "Mariam shehata",
+                certificateLink: "https://drive.google.com/uc?export=download&id=1izPEoHHgMddUt9HDZrppXSCST5TV6Oy_",
+            },
+            "om0640839@gmail.com": {
+                name: "Omnia Mahmoud abdel al",
+                certificateLink: "https://drive.google.com/uc?export=download&id=1FOtZD79UPdfg70f_v7oGEUq7jZGkzHLw",
+            },
+        };
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        const loginSection = document.getElementById("loginSection");
+        const controlSection = document.getElementById("controlSection");
+        const loginBtn = document.getElementById("loginBtn");
+        const certificateBtn = document.getElementById("certificateBtn");
+        const logoutBtn = document.getElementById("logoutBtn");
+        const emailInput = document.getElementById("emailInput");
+        const errorMessage = document.getElementById("errorMessage");
+        const successMessage = document.getElementById("successMessage");
+        const userWelcome = document.getElementById("userWelcome");
+        const issuedTo = document.getElementById("issuedTo");
+        const userEmail = document.getElementById("userEmail");
+        const cipherTeam = document.getElementById("cipherTeam");
+        const logoImage = document.getElementById("logoImage");
+        const bgParticles = document.getElementById("bgParticles");
+        
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        let currentUser = null;
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        function createParticles() {
+            const particleCount = isMobile ? 15 : 30;
+            bgParticles.innerHTML = "";
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement("div");
+                particle.classList.add("particle");
+                const size = Math.random() * 2 + 1;
+                const posX = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 10 + 10;
+                const randomX = Math.random();
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}vw`;
+                particle.style.setProperty("--random-x", randomX);
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                setTimeout(() => {
+                    bgParticles.appendChild(particle);
+                }, Math.random() * 500);
+            }
+        }
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        function setupLogo() {
+            logoImage.onload = function () {
+                console.log("Logo loaded successfully");
+            };
+            logoImage.onerror = function () {
+                this.style.display = "none";
+                const logoText = document.createElement("div");
+                logoText.innerHTML = "CIPHER";
+                logoText.style.cssText = "font-size: 36px; font-weight: 900; color: #30C8B9; text-shadow: 0 0 15px rgba(48, 200, 185, 0.9); letter-spacing: 3px; text-transform: uppercase; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2;";
+                this.parentNode.appendChild(logoText);
+            };
+        }
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        loginBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+            hideMessages();
+            
+            if (!email) {
+                showError("Please enter your email address");
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showError("Please enter a valid email address");
+                return;
+            }
+            
+            const normalizedEmail = email.toLowerCase();
+            const foundEmail = Object.keys(participants).find(
+                key => key.toLowerCase() === normalizedEmail
+            );
+            
+            if (!foundEmail) {
+                showError("Email not found in our system. Please check and try again.");
+                return;
+            }
+            
+            const participant = participants[foundEmail];
+            currentUser = {
+                name: participant.name,
+                email: foundEmail,
+                certificateLink: participant.certificateLink,
+            };
+            
+            localStorage.setItem("cipherUser", JSON.stringify(currentUser));
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> VERIFYING...';
+            loginBtn.disabled = true;
+            
+            setTimeout(() => {
+                updateControlPanel();
+                showControlPanel();
+                showSuccess(`Welcome, ${currentUser.name}! Your certificate is ready.`);
+                setTimeout(() => {
+                    loginBtn.innerHTML = '<i class="fas fa-unlock"></i> ACCESS CERTIFICATE';
+                    loginBtn.disabled = false;
+                }, 1000);
+            }, 1000);
+        });
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        certificateBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            if (!currentUser || !currentUser.certificateLink) {
+                showError("No certificate link available");
+                return;
+            }
+            const btn = this;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> DOWNLOADING...';
+            btn.disabled = true;
+            setTimeout(() => {
+                window.open(currentUser.certificateLink, "_blank");
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }, 1500);
+            }, 500);
+        });
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        logoutBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            const btn = this;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> LOGGING OUT...';
+            btn.disabled = true;
+            localStorage.removeItem("cipherUser");
+            currentUser = null;
+            setTimeout(() => {
+                location.reload();
+            }, 800);
+        });
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        function updateControlPanel() {
+            if (!currentUser) return;
+
+            const nameParts = currentUser.name.split(" ");
+            let shortName = "";
+
+            if (nameParts.length >= 2) {
+                shortName = nameParts[0] + " " + nameParts[1];
+            } else {
+                shortName = currentUser.name;
+            }
+
+            userWelcome.textContent = `WELCOME ${shortName.toUpperCase()}`;
+            issuedTo.textContent = currentUser.name;
+            userEmail.textContent = currentUser.email;
+            cipherTeam.textContent = "Cipher Team";
+        }
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        function showControlPanel() {
+            loginSection.style.opacity = "1";
+            setTimeout(() => {
+                loginSection.style.transition = "opacity 0.3s, transform 0.3s";
+                loginSection.style.opacity = "0";
+                loginSection.style.transform = "translateY(-10px)";
+                setTimeout(() => {
+                    loginSection.style.display = "none";
+                    controlSection.style.display = "flex";
+                    controlSection.style.opacity = "0";
+                    setTimeout(() => {
+                        controlSection.style.transition = "opacity 0.4s, transform 0.4s";
+                        controlSection.style.opacity = "1";
+                        controlSection.style.transform = "translateY(0)";
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    }, 50);
+                }, 300);
+            }, 200);
+        }
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        function showError(message) {
+            errorMessage.textContent = `⚠ ${message}`;
+            errorMessage.style.display = "block";
+            emailInput.style.borderColor = "#ff3333";
+            setTimeout(() => {
+                emailInput.style.borderColor = "";
+            }, 2000);
+            setTimeout(() => {
+                errorMessage.style.display = "none";
+            }, 4000);
+        }
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        function showSuccess(message) {
+            successMessage.textContent = `✓ ${message}`;
+            successMessage.style.display = "block";
+            setTimeout(() => {
+                successMessage.style.display = "none";
+            }, 3000);
+        }
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        function hideMessages() {
+            errorMessage.style.display = "none";
+            successMessage.style.display = "none";
+        }
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        emailInput.addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                loginBtn.click();
+            }
+        });
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        function checkPreviousLogin() {
+            const savedUser = localStorage.getItem("cipherUser");
+            if (savedUser) {
+                try {
+                    currentUser = JSON.parse(savedUser);
+                    
+                    if (currentUser.email) {
+                        const normalizedEmail = currentUser.email.toLowerCase();
+                        const foundEmail = Object.keys(participants).find(
+                            key => key.toLowerCase() === normalizedEmail
+                        );
+                        
+                        if (foundEmail) {
+                            const participant = participants[foundEmail];
+                            currentUser = {
+                                name: participant.name,
+                                email: foundEmail,
+                                certificateLink: participant.certificateLink,
+                            };
+                            
+                            updateControlPanel();
+                            showControlPanel();
+                            return true;
+                        }
+                    }
+                } catch (e) {
+                    localStorage.removeItem("cipherUser");
+                }
+            }
+            return false;
+        }
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        emailInput.addEventListener("focus", function () {
+            if (isMobile) {
+                setTimeout(() => {
+                    const inputRect = this.getBoundingClientRect();
+                    const viewportHeight = window.innerHeight;
+                    if (inputRect.bottom > viewportHeight - 200) {
+                        this.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }
+                }, 300);
+            }
+        });
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        document.addEventListener("DOMContentLoaded", function () {
+            createParticles();
+            setupLogo();
+            checkPreviousLogin();
+            
+            setTimeout(() => {
+                emailInput.focus();
+            }, 500);
+            
+            document.body.style.opacity = "0";
+            document.body.style.transition = "opacity 0.5s";
+            setTimeout(() => {
+                document.body.style.opacity = "1";
+            }, 100);
+            
+            setInterval(() => {
+                createParticles();
+            }, 30000);
+            
+            window.addEventListener("resize", function() {
+                setTimeout(createParticles, 100);
+            });
+        });
+
+        /* Prepared by: Mohamed Ahmed Ezzat */
+        window.addEventListener("beforeunload", function () {
+            localStorage.removeItem("cipherUser");
+        });
+        /* End of JavaScript - Prepared by: Mohamed Ahmed Ezzat */
+    </script>
+    <!-- End of HTML Document - Prepared by: Mohamed Ahmed Ezzat -->
+</body>
+</html>
